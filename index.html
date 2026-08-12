@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PureshadeOS - Next-Gen Experimental Systems Architecture</title>
+    <meta name="description" content="PureshadeOS — Capability-based, high-reliability workstation operating system written in Rust." />
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'><rect width='32' height='32' rx='12' fill='%23a6e3a1'/><path d='M16 7L24 11.5V20.5L16 25L8 20.5V11.5L16 7Z' fill='%231e1e2e'/></svg>" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      :root {
+        --md-sys-color-background: #1e1e2e;
+        --md-sys-color-surface: #181825;
+        --md-sys-color-surface-container-high: #313244;
+        --md-sys-color-on-surface: #cdd6f4;
+        --md-sys-color-on-surface-variant: #a6adc8;
+        --md-sys-color-primary: #a6e3a1;
+        --md-sys-color-on-primary: #181825;
+        --md-sys-color-outline-variant: #313244;
+
+        --md-shape-full: 9999px;
+        --md-shape-extra-large: 28px;
+        --font-main: "Fira Code Retina", "Fira Code", monospace;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        background: var(--md-sys-color-background);
+        color: var(--md-sys-color-on-surface);
+        font-family: var(--font-main);
+        font-size: 14px;
+        line-height: 1.6;
+        padding: 0 1.5rem;
+        max-width: 900px;
+        margin: 0 auto;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      a { color: inherit; text-decoration: none; }
+
+      header {
+        position: sticky;
+        top: 1rem;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.85rem 1.5rem;
+        margin-top: 1rem;
+        background: var(--md-sys-color-surface);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--md-shape-full);
+      }
+
+      .logo {
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      nav {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      nav a {
+        padding: 0.4rem 1rem;
+        border-radius: var(--md-shape-full);
+        font-size: 0.85rem;
+        color: var(--md-sys-color-on-surface-variant);
+        transition: background 0.2s, color 0.2s;
+      }
+
+      nav a:hover {
+        background: var(--md-sys-color-surface-container-high);
+        color: var(--md-sys-color-on-surface);
+      }
+
+      main {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 4rem 0;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--md-sys-color-surface-container-high);
+        padding: 0.35rem 0.85rem;
+        border-radius: var(--md-shape-full);
+        font-size: 0.75rem;
+        color: var(--md-sys-color-primary);
+        margin-bottom: 1.5rem;
+        border: 1px solid var(--md-sys-color-outline-variant);
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--md-sys-color-primary);
+        border-radius: 50%;
+        box-shadow: 0 0 8px var(--md-sys-color-primary);
+      }
+
+      h1 {
+        font-size: clamp(2.4rem, 6vw, 3.8rem);
+        line-height: 1.15;
+        margin-bottom: 1.25rem;
+      }
+
+      .hero-sub {
+        color: var(--md-sys-color-on-surface-variant);
+        font-size: 1rem;
+        max-width: 620px;
+        margin-bottom: 2.5rem;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.6rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .tag {
+        background: var(--md-sys-color-surface);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        padding: 0.4rem 0.9rem;
+        border-radius: var(--md-shape-full);
+        font-size: 0.8rem;
+        color: var(--md-sys-color-on-surface-variant);
+      }
+
+      .actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .btn-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.75rem 1.5rem;
+        background: var(--md-sys-color-primary);
+        color: var(--md-sys-color-on-primary);
+        border-radius: var(--md-shape-full);
+        font-weight: 600;
+        font-size: 0.85rem;
+      }
+
+      .btn-pill-secondary {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.75rem 1.5rem;
+        background: var(--md-sys-color-surface);
+        color: var(--md-sys-color-on-surface);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--md-shape-full);
+        font-weight: 600;
+        font-size: 0.85rem;
+      }
+
+      footer {
+        padding: 2.5rem 0;
+        display: flex;
+        justify-content: space-between;
+        color: var(--md-sys-color-on-surface-variant);
+        font-size: 0.8rem;
+        border-top: 1px solid var(--md-sys-color-outline-variant);
+        margin-top: auto;
+      }
+    </style>
+  </head>
+  <body>
+
+    <header>
+      <a href="/" class="logo">PureshadeOS</a>
+      <nav>
+        <a href="https://pureshade.dev">Labs ↗</a>
+        <a href="https://blog.pureshade.dev">Blog ↗</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="status-pill">
+        In Active Development
+      </div>
+
+      <h1>PureshadeOS</h1>
+
+      <p class="hero-sub">
+        A high-reliability experimental workstation operating system built from scratch in Rust. Designed with strict capability boundaries, minimal runtime overhead, and automatic boot rollback recovery.
+      </p>
+
+      <div class="actions">
+        <a href="https://pureshade.dev" class="btn-pill">Pureshade Labs &rarr;</a>
+      </div>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Pureshade Labs, LLC</span>
+      <span>Pureshade Labs Infrastructure</span>
+    </footer>
+
+  </body>
+</html>
